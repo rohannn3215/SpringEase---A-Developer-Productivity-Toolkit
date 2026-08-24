@@ -1,0 +1,86 @@
+{
+  "info": {
+    "name": "SpringEase Microservices API Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Catalog Service",
+      "item": [
+        {
+          "name": "Get All Modules",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8080/api/modules" }
+          }
+        },
+        {
+          "name": "Get Module Details",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8080/api/modules/springease-auth-starter" }
+          }
+        },
+        {
+          "name": "Search Modules",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8080/api/modules/search?q=security" }
+          }
+        },
+        {
+          "name": "Category Filter",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8080/api/modules/category/Security" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "File Service",
+      "item": [
+        {
+          "name": "Generate PDF",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"reportType\": \"Employee Report\",\n  \"recipientName\": \"Rahul Sharma\"\n}"
+            },
+            "url": { "raw": "http://localhost:8080/api/pdf/generate" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Demo Consumer Service",
+      "item": [
+        {
+          "name": "Demo Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@springease.com\",\n  \"password\": \"Admin@123\"\n}"
+            },
+            "url": { "raw": "http://localhost:8080/api/demo/auth/login" }
+          }
+        },
+        {
+          "name": "Get Employees",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "http://localhost:8080/api/demo/employees" }
+          }
+        }
+      ]
+    }
+  ]
+}

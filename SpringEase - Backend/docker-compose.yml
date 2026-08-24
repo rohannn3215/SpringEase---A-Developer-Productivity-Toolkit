@@ -1,0 +1,88 @@
+version: '3.8'
+
+services:
+  mysql-catalog:
+    image: mysql:8.0
+    container_name: springease-mysql-catalog
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: springease_catalog
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  mysql-demo:
+    image: mysql:8.0
+    container_name: springease-mysql-demo
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: springease_demo
+    ports:
+      - "3307:3306"
+
+  service-registry:
+    build:
+      context: .
+      dockerfile: service-registry/Dockerfile
+    container_name: springease-service-registry
+    ports:
+      - "8761:8761"
+    environment:
+      - EUREKA_CLIENT_REGISTER_WITH_EUREKA=false
+      - EUREKA_CLIENT_FETCH_REGISTRY=false
+
+  api-gateway:
+    build:
+      context: .
+      dockerfile: api-gateway/Dockerfile
+    container_name: springease-api-gateway
+    ports:
+      - "8080:8080"
+    depends_on:
+      - service-registry
+    environment:
+      - EUREKA_SERVER_URL=http://service-registry:8761/eureka
+
+  catalog-service:
+    build:
+      context: .
+      dockerfile: catalog-service/Dockerfile
+    container_name: springease-catalog-service
+    ports:
+      - "8081:8081"
+    depends_on:
+      - mysql-catalog
+      - service-registry
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql-catalog:3306/springease_catalog?useSSL=false&allowPublicKeyRetrieval=true
+      - EUREKA_SERVER_URL=http://service-registry:8761/eureka
+
+  file-service:
+    build:
+      context: .
+      dockerfile: file-service/Dockerfile
+    container_name: springease-file-service
+    ports:
+      - "8082:8082"
+    depends_on:
+      - service-registry
+    environment:
+      - EUREKA_SERVER_URL=http://service-registry:8761/eureka
+
+  toolkit-demo-service:
+    build:
+      context: .
+      dockerfile: toolkit-demo-service/Dockerfile
+    container_name: springease-toolkit-demo-service
+    ports:
+      - "8083:8083"
+    depends_on:
+      - mysql-demo
+      - service-registry
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://mysql-demo:3306/springease_demo?useSSL=false&allowPublicKeyRetrieval=true
+      - EUREKA_SERVER_URL=http://service-registry:8761/eureka

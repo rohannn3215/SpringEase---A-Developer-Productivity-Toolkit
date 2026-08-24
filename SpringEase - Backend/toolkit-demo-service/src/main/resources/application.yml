@@ -1,0 +1,30 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: toolkit-demo-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:h2:mem:springease_demo;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE}
+    driver-class-name: ${SPRING_DATASOURCE_DRIVER:org.h2.Driver}
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:}
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+
+springease:
+  security:
+    jwt:
+      secret: ${JWT_SECRET:SpringEaseSecretKeyForJWTAuthTokenGenerationMinimum32BytesLong2026}
+      expiration: 86400000
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_SERVER_URL:http://localhost:8761/eureka/}

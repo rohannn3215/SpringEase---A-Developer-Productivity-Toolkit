@@ -1,0 +1,50 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "http://localhost:4200"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders:
+              - Authorization
+              - Content-Type
+      routes:
+        - id: catalog-service
+          uri: http://localhost:8081
+          predicates:
+            - Path=/api/modules/**
+
+        - id: file-service-excel
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api/excel/**
+
+        - id: file-service-pdf
+          uri: http://localhost:8082
+          predicates:
+            - Path=/api/pdf/**
+
+        - id: toolkit-demo-service
+          uri: http://localhost:8083
+          predicates:
+            - Path=/api/demo/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_SERVER_URL:http://localhost:8761/eureka/}
